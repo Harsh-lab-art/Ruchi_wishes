@@ -704,21 +704,184 @@ footer>p em{color:var(--rose)}
 .heart-complete-msg.show{opacity:1;transform:none}
 
 /* ── RESPONSIVE ── */
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET  ≤ 860 px
+   ═══════════════════════════════════════ */
 @media(max-width:860px){
-  .polaroid-wall{grid-template-columns:repeat(2,1fr)}.p2,.p4,.p6,.p8{margin-top:18px}
+
+  /* hero: stack photo below copy */
+  .hero-inner{
+    grid-template-columns:1fr;
+    gap:40px;
+    padding:40px 22px 70px;
+    min-height:unset;
+    text-align:center;
+  }
+  .hero-eyebrow{justify-content:center}
+  .hero-actions{justify-content:center}
+  .hero-footnote{justify-content:center}
+  .hero-art{width:min(72%,320px);justify-self:center}
+
+  /* stats: 2-column grid */
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .timeline{grid-template-columns:1fr;row-gap:34px;border-top:0}
-  .tc,.tc:not(:first-child){padding:20px 0 0;border-left:0;border-top:1px solid #f3dde4}
+
+  /* gallery: 2-column polaroids */
+  .polaroid-wall{grid-template-columns:repeat(2,1fr)}
+  .p2,.p4,.p6,.p8{margin-top:18px}
+  .gallery-heading{flex-direction:column;align-items:flex-start;gap:10px}
+
+  /* timeline: single column */
+  .timeline{
+    grid-template-columns:1fr;
+    row-gap:28px;
+    border-top:0;
+  }
+  .tc,.tc:not(:first-child){
+    padding:20px 0 0;
+    border-left:0;
+    border-top:1px solid #f3dde4;
+  }
   .tc:not(:first-child) .tc-num{left:0}
-  .secret-inner{grid-template-columns:1fr;gap:24px;padding:60px 24px}
-  .hero-inner{grid-template-columns:1fr;gap:60px;padding:46px 22px 80px}
-  .gallery-heading{flex-direction:column;align-items:flex-start}
+
+  /* cake arena: stack vertically */
+  .cake-arena{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    min-height:unset;
+    padding:0;
+    gap:16px;
+  }
+  .cake-side{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    padding:4px;
+  }
+
+  /* secret: stack */
+  .secret-inner{grid-template-columns:1fr;gap:24px;padding:60px 22px}
+
+  /* gifts: tighter wrap */
+  .gift-grid{gap:18px}
+  .gift-card{width:160px;height:220px}
+
+  /* heart gallery */
+  .heart-balloon-layer{height:200px}
+  .heart-photo-grid{min-height:340px}
+  .hpg-slot{width:68px}
+  .hpg-frame img{width:56px;height:56px}
 }
-@media(max-width:600px){
-  .memory-grid{gap:8px}.memory{height:140px;padding:7px}.memory-art{height:88px}
-  .gift{width:120px;height:120px}.flag{border-left-width:14px;border-right-width:14px}
-  .letter-content{padding:36px 20px}.hero-art{width:min(80%,320px)}
-  .lightbox{padding:52px 56px 56px}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — MOBILE  ≤ 480 px
+   ═══════════════════════════════════════ */
+@media(max-width:480px){
+
+  /* base */
+  h1{font-size:clamp(34px,9vw,54px)}
+  h2{font-size:clamp(26px,7vw,40px)}
+  .wrap{padding:60px 18px}
+  .eyebrow{font-size:9px;letter-spacing:.16em}
+
+  /* gate */
+  .gate{padding:20px 16px}
+  .gate-heading{font-size:clamp(24px,7vw,38px)}
+  .env-wrap{width:min(260px,80vw)}
+  .btn-glow{font-size:13px;padding:0 22px;min-height:46px}
+
+  /* lights overlay */
+  .lights-overlay .wrap{padding:0 20px}
+
+  /* hero */
+  .hero-inner{padding:32px 16px 60px;gap:32px}
+  .hero-title{font-size:clamp(32px,9vw,52px)}
+  .hero-art{width:min(80%,280px)}
+  .hero-actions .btn{font-size:13px;padding:11px 18px}
+
+  /* stats */
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:28px 12px}
+  .stat-num{font-size:clamp(28px,8vw,42px)}
+
+  /* gallery */
+  .gallery-wrap{padding:50px 16px}
+  .polaroid-wall{grid-template-columns:repeat(2,1fr);gap:12px}
+  .polaroid-caption{font-size:17px}
+  .p2,.p4{margin-top:14px}
+  .gallery-heading{margin-bottom:28px}
+  .gallery-heading h2{font-size:clamp(24px,7vw,36px)}
+  .lightbox{padding:48px 44px 52px}
+  .lightbox-nav{width:40px;height:40px;font-size:24px}
+
+  /* timeline */
+  .timeline-wrap{padding:50px 16px}
+  .tc h3{font-size:16px}
+  .tc-note{font-size:12px}
+
+  /* cake */
+  .cake-section .wrap{padding:50px 16px}
+  #cake-canvas{width:100% !important;height:auto !important}
+  #cake-canvas-wrap{width:min(300px,90vw)}
+  .photo-slot{width:clamp(70px,18vw,90px)}
+  .cake-hint{font-size:12px}
+
+  /* birthday scene bunting */
+  .bunting{gap:4px}
+  .flag{border-left-width:12px;border-right-width:12px;border-top-width:30px}
+
+  /* memory grid */
+  .memory-grid{grid-template-columns:repeat(2,1fr);gap:8px;max-width:100%}
+  .memory{height:130px;padding:7px;border-radius:14px}
+  .memory-art{height:80px;border-radius:10px}
+  .memory p{font-size:16px}
+
+  /* secret box */
+  .secret-inner{padding:48px 16px}
+  .gift-illustration{width:180px;height:160px}
+  .gift-box{width:120px;height:82px;bottom:10px;left:30px}
+  .gift-lid{width:144px;bottom:90px;left:18px}
+
+  /* letter */
+  .letter-section{padding:50px 16px}
+  .letter-content{padding:30px 18px;width:100%}
+  .letter-content h2{font-size:clamp(26px,7vw,36px)}
+  .letter-content>p{font-size:14px;line-height:1.9}
+  .letter-deco{font-size:140px;top:10px}
+  .letter-stamp{right:6%;bottom:40px;width:62px;height:62px;font-size:6px}
+
+  /* gifts */
+  .gift-grid{gap:14px;padding:0 8px}
+  .gift-card{width:140px;height:195px}
+
+  /* wish */
+  .wish-card{padding:20px 16px}
+  .wish-card p{font-size:19px}
+
+  /* footer */
+  footer{padding:40px 16px 60px}
+  footer>p{font-size:22px}
+  .footer-actions{flex-direction:column;align-items:center;width:100%;gap:10px}
+  .footer-actions .btn{width:min(260px,80vw);justify-content:center}
+
+  /* heart gallery */
+  .heart-gallery-wrap{margin:20px 0 6px}
+  .heart-balloon-layer{height:160px;width:min(340px,92vw)}
+  .heart-photo-grid{
+    min-height:260px;
+    width:min(340px,92vw);
+  }
+  .hpg-slot{width:52px}
+  .hpg-frame img{width:40px;height:40px}
+  .hpg-caption{font-size:10px;padding:3px 2px 6px}
+  .heart-complete-msg{font-size:16px}
+
+  /* music float */
+  .music-float{bottom:14px;left:14px}
+
+  /* hire-me */
+  .hire-btn{bottom:16px;right:16px;font-size:12px;padding:10px 16px}
+  .hire-card{width:min(290px,88vw);right:12px;bottom:62px}
 }
 </style>
 </head>
